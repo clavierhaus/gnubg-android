@@ -13,6 +13,8 @@ the engine, or stopped hiding what the engine already knew.
 
 ## [Unreleased]
 
+## [1.0.6] -- 2026-12-03
+
 ### Fixed
 - Tutor mode no longer freezes a game when GNU doubles or resigns (issue #22).
   Tutor mode now works like gnubg's own tutor setting: it comments on your

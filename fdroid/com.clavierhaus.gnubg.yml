@@ -15,8 +15,8 @@ Repo: https://github.com/clavierhaus/gnubg-android.git
 Binaries: https://github.com/clavierhaus/gnubg-android/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 1.0.5
-    versionCode: 105
+  - versionName: 1.0.6
+    versionCode: 106
     commit: b4c682f67d8f57a81b5073fa6ac84ffa32f6fe6b
     subdir: gnubg-app/app
     sudo:
@@ -33,5 +33,5 @@ AllowedAPKSigningKeys: 367c17e5719674d6c50511b6e41de8026cf762a63d065ed0037752853
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.0.5
-CurrentVersionCode: 105
+CurrentVersion: 1.0.6
+CurrentVersionCode: 106
