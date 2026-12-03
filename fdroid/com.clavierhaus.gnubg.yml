@@ -17,7 +17,7 @@ Binaries: https://github.com/clavierhaus/gnubg-android/releases/download/v%v/app
 Builds:
   - versionName: 1.0.6
     versionCode: 106
-    commit: b4c682f67d8f57a81b5073fa6ac84ffa32f6fe6b
+    commit: 99729326e81edad4e3a780b2b73f0cb9d2869bf8
     subdir: gnubg-app/app
     sudo:
       - apt-get update
