@@ -820,7 +820,12 @@ fun BackgammonBoard(
             }
 
             // During WAITING_FOR_ROLL: show engine dice (left half) + Roll button (right half)
-            if (gameState.phase == GamePhase.WAITING_FOR_ROLL && gameState.turn == 0) {
+            // Live board only: a study board (viewModel == null: Analyse,
+            // Review, coach study) ignores every tap, and its BoardState keeps
+            // the default phase, so the Roll button sat on the position's own
+            // dice whenever the bottom player was on roll (issue #16).
+            if (viewModel != null &&
+                gameState.phase == GamePhase.WAITING_FOR_ROLL && gameState.turn == 0) {
                 // Engine dice -- left half, grayed
                 gameState.engineDice?.let { (e0, e1) ->
                     val rects = g.engineDiceCentred()
@@ -1120,12 +1125,15 @@ private fun DrawScope.drawDie(
  * where the checker left. Same slot formula as the checker stacks (boardTop/
  * boardBottom + inset + r + i*step), the mover's (human) count at board[24+n],
  * slot index capped at the 5-checker visual compression. Bar (24) uses the
- * bar column at its human stack root. */
+ * bar column at its human stack root: x is the centre of barBottomRect, the
+ * rectangle the human bar is tapped in (issues #15, #16). The midpoint of
+ * points 6 and 19 used before is the middle of THEIR column, one point
+ * right of the bar -- they share a column (pointX). */
 private fun traceSourceAnchor(g: BoardGeom, internalPt: Int, board: IntArray): Offset {
     if (internalPt == 24) {
         val count = minOf(board[49], 5)
         return Offset(
-            g.pointRect(6).right + (g.pointRect(19).left - g.pointRect(6).right) / 2f,
+            g.barBottomRect.left + g.barBottomRect.width / 2f,
             g.boardCY + g.checkerR * 1.2f + count * g.checkerStep * 0.5f
         )
     }
@@ -1160,7 +1168,8 @@ private fun traceSourceAnchorEngine(g: BoardGeom, internalPt: Int, board: IntArr
         val barR = g.checkerR * 0.9f
         val count = board[24]
         return Offset(
-            g.pointRect(6).right + (g.pointRect(19).left - g.pointRect(6).right) / 2f,
+            // Centre of barTopRect, where GNU's bar checkers stand (issue #15).
+            g.barTopRect.left + g.barTopRect.width / 2f,
             g.uy(BRD_H + 9f) + barR + count * barR * 2.1f
         )
     }

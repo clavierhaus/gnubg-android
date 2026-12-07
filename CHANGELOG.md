@@ -13,6 +13,14 @@ the engine, or stopped hiding what the engine already knew.
 
 ## [Unreleased]
 
+### Fixed
+- A checker entering from the bar now has its arrow start at the bar. It started
+  one point to the right, in the column of points 6 and 19, both for GNU's move
+  on the game board and for a move shown in Analyse Position (issues #15, #16).
+- Analyse Position, Review Match and the coach's study board no longer draw a
+  Roll button over the dice when the bottom player is on roll. Those boards
+  cannot be rolled on, and the button hid the position's own dice (issue #16).
+
 ## [1.0.6] -- 2026-12-03
 
 ### Fixed
