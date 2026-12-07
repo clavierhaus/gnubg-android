@@ -1160,3 +1160,26 @@ THE GATE, mechanics:
     version-string gate is not ours -- agreement is, with the arithmetic
     named.
 
+## THE ISSUE LAW (maintainer order, 2026-12-03)
+
+The issues of clavierhaus/gnubg-android are the assistant's to monitor and
+to work through, oldest open issue first.
+
+  - A scheduled task, "gnubg-android: new issue alert", runs hourly at :30
+    and pushes the maintainer a notification for every issue opened in the
+    previous full UTC hour. It only reports; it never comments, labels,
+    closes or touches the repository. New COMMENTS on existing issues are
+    not covered: every working session starts by listing issue activity
+    since the last one (gh api "repos/clavierhaus/gnubg-android/issues?
+    state=all&since=<date>").
+  - Working an issue means sorting each item into one of: shipped (name the
+    release and commit), open defect (reproduce or read it from evidence,
+    then fix it under every law above), or request. A request is the
+    maintainer's to decide -- it is not the assistant's job to design
+    anything new (maintainer, 2026-11-25) -- and anything the app does
+    must still be gnubg's: a request outside gnubg is answered as such.
+  - Replies on the tracker are drafted and posted only on the maintainer's
+    yes, every claim in them traceable to a release, a commit or the
+    source. Promises made in earlier replies are checked against what
+    shipped before an issue is closed.
+

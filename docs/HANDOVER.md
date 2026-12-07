@@ -1,4 +1,4 @@
-# HANDOVER -- current state for a fresh session (updated 2026-11-24)
+# HANDOVER -- current state for a fresh session (updated 2026-12-07)
 
 ## BOOTSTRAP -- paste this as the FIRST message of a new chat
 
@@ -186,6 +186,48 @@ gh logged in as clavierhaus (https); gitlab ssh OK.
 - Upstream: git.savannah.gnu.org/git/gnubg.git ONLY (clone works
   anonymously; the GitLab URL does not). Vendoring base: b1b2772c
   (PROVENANCE.md). Next monthly check: 2026-10-01.
+
+## State 2026-12-07 -- issue backlog in progress (CLAUDE.md, THE ISSUE LAW)
+Released: 1.0.5 (2026-11-24, #23 point colours) and 1.0.6 (2026-12-03, #22
+tutor freeze; tutor back to gnubg's semantics, a7d3eb7). #22 and #23 are
+answered and closed.
+
+On main, not yet built: b527df4 -- bar-entry arrows start at the bar (#15,
+#16) and no Roll button on study boards (#16). The sandbox Kotlin gate did
+not run; the maintainer's build is the first compile.
+
+Scheduled task "gnubg-android: new issue alert" (hourly at :30, push to the
+maintainer, report only) created 2026-12-03.
+
+Open issues, as worked through on 2026-12-07 (replies drafted, none posted):
+- #11: item 1 shipped in 1.0.3 (Edit after Analyse, c025a19); item 2
+  (analysis history) deferred by the maintainer's own reply; item 3 is the
+  arrow colours below. Reply drafted; close.
+- #12: the posted reply (2026-09-21) promised a speed setting. Nothing is
+  animated, so there is nothing to slow down: 1.0.3 shipped the move trace
+  instead. Item 2 is the arrow colours below. Needs the maintainer's word on
+  withdrawing the speed promise.
+- #15: item 1 fixed in b527df4. Item 2 ("game locks when GNU gives up") was
+  GNU's resignation offer hidden by the tutor panel -- the #22 mechanism,
+  fixed in 1.0.6. Reply drafted; close once b527df4 ships.
+- #16: items 3 and 5 fixed in b527df4. Item 2, arrows coloured by gnubg's
+  skill bands, was promised in the #12 reply and is not built: the
+  maintainer decides when, and how bands map to colours. Item 1 ("wrong
+  placements from the third move") is not identifiable from the
+  screenshots: ask the reporter for one ID and move number.
+- #17: the app's default MET is already Kazaross XG2 (GameSettings
+  metTable); "Zadeh (default)" in the list is gnubg's built-in fallback.
+  OpenSage is another engine: outside a gnubg port. Which table upstream
+  loads at startup is not in the vendored tree (gnubg.c is not vendored)
+  and savannah was not reachable from the sandbox.
+- #20: home board left or right. gnubg has a clockwise board layout of its
+  own (boardpos.c, fClockwise); porting it is the maintainer's call.
+- #21: item 2 shipped in 1.0.4. Item 1: Review reads gnubg's SGF only
+  (CommandLoadMatch); the port has no import.c, so an XG file cannot open.
+  Whether upstream imports XG's format is unverified (savannah unreachable).
+- #8 (hypergammon, upstream): Valeriy sent his MET to Philippe (2026-12-06)
+  and reported a formula error upstream; his 2026-11-10 request for the
+  maintainer's help reaching the developers has no answer.
 
 ## State 2026-11-24 -- #23 fixed on main, not yet built
 7623cd7 (issue #23): one triangle per point, odd points triangleB and even
